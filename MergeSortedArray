@@ -1,0 +1,59 @@
+/*
+-> Key Idea (Why merge from the end?)
+
+nums1 already has extra space at the end (0s).
+If we merge from the beginning, we would overwrite useful values.
+By starting from the back, we place the largest elements first—no overwriting issues.
+
+-> Optimal Approach (Two Pointers from Back)
+Pointers:
+
+i = m - 1 → last valid element in nums1
+j = n - 1 → last element in nums2
+k = m + n - 1 → last position in nums1 (where we place elements)
+
+-> Algorithm Steps
+
+Compare nums1[i] and nums2[j]
+Place the larger value at nums1[k]
+Move pointers accordingly
+If elements remain in nums2, copy them (important edge case)
+
+-> Why only copy remaining nums2?
+Remaining elements in nums1 are already in correct position
+*/
+public class Solution
+{
+    public void Merge(int[] nums1, int m, int[] nums2, int n)
+    {
+        int i = m - 1;         // Pointer for nums1
+        int j = n - 1;         // Pointer for nums2
+        int k = m + n - 1;     // Pointer for final position in nums1
+
+        // Merge from the back
+        while (i >= 0 && j >= 0)
+        {
+            if (nums1[i] > nums2[j])
+            {
+                nums1[k] = nums1[i];
+                i--;
+            }
+            else
+            {
+                nums1[k] = nums2[j];
+                j--;
+            }
+            k--;
+        }
+
+        // Copy remaining elements of nums2 (if any)
+        while (j >= 0)
+        {
+            nums1[k] = nums2[j];
+            j--;
+            k--;
+        }
+    }
+}
+
+
